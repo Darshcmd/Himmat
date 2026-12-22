@@ -99,12 +99,20 @@ Himmat is designed around Indian student reality, not a generic wellness chatbot
 
 The engine calculates risk using bounded, sanitized inputs. It explains the main risk factors instead of showing a vague score.
 
+![Step chart of a burnout score. It starts at 20, then adds 4 for exam pressure, 1.6 for sleep, 5 for study, 6 for mood, 4 for screen time, 0 for mock score, 0 for exam date, 8 for stress and 6 for frustration in the journal, and takes off 4 for motivation. The total, 50.6, rounds to 51, in the Medium band from 36 to 61.](docs/images/burnout-score-breakdown.png)
+
+*The score the dashboard shows when it first opens, using its built-in sample check-in. Every point comes from a fixed rule in `src/lib/wellness.ts`; these are design choices, not clinical measurements.*
+
 Example factors:
 
 - `JEE Main / Advanced preparation needs a recovery buffer`
 - `Sleep is below the recovery range`
 - `Study load is crossing sustainable limits`
 - `Mood trend shows emotional fatigue`
+
+![Six small charts of risk points against input value. Sleep adds points under 6 hours, up to 48. Study adds points over 9 hours, up to 35. Screen time adds points over 7 hours, up to 44. Mood adds points at 5 or lower, up to 30. The exam date adds points at 14 days or fewer, up to 27.6. Mock score adds points under 55 percent, up to 16.5.](docs/images/signal-thresholds.png)
+
+*Where each signal starts to count, and how fast it climbs. Exam countdown is drawn to 45 days; the engine accepts up to 365. Exam pressure and journal signals add or subtract fixed amounts on top, and the total is held between 0 and 100.*
 
 ### Journal Insight
 
@@ -157,6 +165,10 @@ The panic mode gives a 60-second support flow:
 - screen break prompt
 - trusted-person / emergency-support reminder
 - clear disclaimer that Himmat is not medical care
+
+![The four steps of the reset. One, breathe in for 4 counts, hold for 2, out for 6, five times, 60 counts in all. Two, name 5 things you see, 4 you feel, 3 you hear, 2 you smell and 1 steady next action. Three, drink water, loosen your shoulders and put the phone face down for one minute. Four, if you feel unsafe or unable to cope, contact a trusted person or local emergency support now.](docs/images/panic-reset-steps.png)
+
+*The four steps in the reset dialog. The app shows them as text and does not run a timer; the breathing alone fills 60 seconds if one count is one second.*
 
 ## Tech Stack
 
